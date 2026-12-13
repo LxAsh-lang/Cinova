@@ -1,8 +1,10 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#090912">
 <title>CINOVA | Discover Movies</title>
 
 <style>
@@ -14,7 +16,7 @@
 
 body {
   background: #090912;
-  color: #ffffff;
+  color: white;
   font-family: Arial, sans-serif;
 }
 
@@ -60,7 +62,6 @@ nav a:hover {
 
 .hero p {
   color: #999;
-  font-size: 15px;
   margin-bottom: 30px;
 }
 
@@ -94,10 +95,6 @@ nav a:hover {
   cursor: pointer;
 }
 
-.search-box button:hover {
-  background: #7041d8;
-}
-
 .section {
   padding: 25px 7% 60px;
 }
@@ -118,12 +115,14 @@ nav a:hover {
   border: 1px solid #252538;
   border-radius: 12px;
   overflow: hidden;
-  transition: transform 0.2s;
+  cursor: pointer;
+  transition: transform 0.2s, border-color 0.2s;
 }
 
 @media (hover: hover) {
   .movie-card:hover {
     transform: translateY(-5px);
+    border-color: #8b5cf6;
   }
 }
 
@@ -139,27 +138,27 @@ nav a:hover {
 
 .poster h3 {
   font-size: 25px;
-  text-shadow: 0 2px 12px #000;
+  text-shadow: 0 2px 12px black;
   overflow-wrap: anywhere;
 }
 
-.poster.purple {
+.purple {
   background: linear-gradient(145deg, #542a82, #111827);
 }
 
-.poster.blue {
+.blue {
   background: linear-gradient(145deg, #174a72, #10101e);
 }
 
-.poster.red {
+.red {
   background: linear-gradient(145deg, #762e42, #17101d);
 }
 
-.poster.gold {
+.gold {
   background: linear-gradient(145deg, #80602b, #211827);
 }
 
-.poster.green {
+.green {
   background: linear-gradient(145deg, #24634e, #101820);
 }
 
@@ -184,6 +183,63 @@ nav a:hover {
   padding: 35px 10px;
 }
 
+/* MOVIE DETAILS WINDOW */
+
+.movie-modal {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.85);
+  z-index: 1000;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+}
+
+.modal-content {
+  background: #171725;
+  border: 1px solid #38334f;
+  border-radius: 16px;
+  padding: 30px;
+  width: 100%;
+  max-width: 420px;
+  position: relative;
+  animation: appear 0.2s ease;
+}
+
+@keyframes appear {
+  from {
+    opacity: 0;
+    transform: translateY(15px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.modal-content h2 {
+  color: #a78bfa;
+  margin-bottom: 15px;
+}
+
+.modal-content p {
+  color: #bbb;
+  line-height: 1.6;
+  margin-bottom: 15px;
+}
+
+.modal-close {
+  position: absolute;
+  top: 12px;
+  right: 15px;
+  background: none;
+  border: none;
+  color: white;
+  font-size: 27px;
+  cursor: pointer;
+}
+
 footer {
   text-align: center;
   border-top: 1px solid #242436;
@@ -191,6 +247,8 @@ footer {
   color: #777;
   font-size: 12px;
 }
+
+/* MOBILE DESIGN */
 
 @media (max-width: 650px) {
   header {
@@ -219,6 +277,10 @@ footer {
   .poster h3 {
     font-size: 16px;
   }
+
+  .modal-content {
+    padding: 25px;
+  }
 }
 </style>
 </head>
@@ -235,6 +297,7 @@ footer {
 </header>
 
 <section class="hero">
+
   <h1>Discover Your Next <span>Movie.</span></h1>
 
   <p>Explore movies. Find your next obsession.</p>
@@ -247,8 +310,9 @@ footer {
       aria-label="Search movies"
     >
 
-    <button onclick="searchMovies()">Search</button>
+    <button id="searchButton">Search</button>
   </div>
+
 </section>
 
 <section class="section" id="movies">
@@ -257,7 +321,7 @@ footer {
 
   <div class="movie-grid" id="movieGrid">
 
-    <div class="movie-card" data-title="Interstellar">
+    <div class="movie-card" data-title="Interstellar" tabindex="0" role="button">
       <div class="poster purple">
         <h3>INTERSTELLAR</h3>
       </div>
@@ -267,7 +331,7 @@ footer {
       </div>
     </div>
 
-    <div class="movie-card" data-title="Inception">
+    <div class="movie-card" data-title="Inception" tabindex="0" role="button">
       <div class="poster blue">
         <h3>INCEPTION</h3>
       </div>
@@ -277,7 +341,7 @@ footer {
       </div>
     </div>
 
-    <div class="movie-card" data-title="The Dark Knight">
+    <div class="movie-card" data-title="The Dark Knight" tabindex="0" role="button">
       <div class="poster red">
         <h3>THE DARK KNIGHT</h3>
       </div>
@@ -287,7 +351,7 @@ footer {
       </div>
     </div>
 
-    <div class="movie-card" data-title="Avatar">
+    <div class="movie-card" data-title="Avatar" tabindex="0" role="button">
       <div class="poster blue">
         <h3>AVATAR</h3>
       </div>
@@ -297,7 +361,7 @@ footer {
       </div>
     </div>
 
-    <div class="movie-card" data-title="Joker">
+    <div class="movie-card" data-title="Joker" tabindex="0" role="button">
       <div class="poster red">
         <h3>JOKER</h3>
       </div>
@@ -307,7 +371,7 @@ footer {
       </div>
     </div>
 
-    <div class="movie-card" data-title="The Matrix">
+    <div class="movie-card" data-title="The Matrix" tabindex="0" role="button">
       <div class="poster green">
         <h3>THE MATRIX</h3>
       </div>
@@ -325,38 +389,141 @@ footer {
 
 </section>
 
+<!-- MOVIE DETAILS WINDOW -->
+
+<div class="movie-modal" id="movieModal">
+  <div class="modal-content">
+
+    <button class="modal-close" id="closeModal" aria-label="Close">
+      &times;
+    </button>
+
+    <h2 id="modalTitle"></h2>
+    <p id="modalGenre"></p>
+    <p id="modalDescription"></p>
+
+  </div>
+</div>
+
 <footer>
   © 2026 CINOVA. Discover something extraordinary.
 </footer>
 
 <script>
-function searchMovies() {
-  const input = document
-    .getElementById("searchInput")
-    .value.toLowerCase()
-    .trim();
 
-  const movies = document.querySelectorAll(".movie-card");
+/* MOVIE SEARCH */
+
+const searchInput = document.getElementById("searchInput");
+const movieCards = document.querySelectorAll(".movie-card");
+const emptyMessage = document.getElementById("emptyMessage");
+
+function searchMovies() {
+  const input = searchInput.value.toLowerCase().trim();
   let found = 0;
 
-  movies.forEach(movie => {
-    const title = movie.dataset.title.toLowerCase();
+  movieCards.forEach(card => {
+    const title = card.dataset.title.toLowerCase();
 
     if (title.includes(input)) {
-      movie.style.display = "block";
+      card.style.display = "block";
       found++;
     } else {
-      movie.style.display = "none";
+      card.style.display = "none";
     }
   });
 
-  document.getElementById("emptyMessage").style.display =
-    found === 0 ? "block" : "none";
+  emptyMessage.style.display = found === 0 ? "block" : "none";
 }
 
-document.getElementById("searchInput")
-  .addEventListener("input", searchMovies);
+searchInput.addEventListener("input", searchMovies);
+document.getElementById("searchButton")
+  .addEventListener("click", searchMovies);
+
+
+/* MOVIE INFORMATION */
+
+const movieDetails = {
+  "Interstellar": {
+    genre: "Sci-Fi · Adventure · 2014",
+    description: "A team of explorers travels beyond this galaxy to find a new home for humanity."
+  },
+
+  "Inception": {
+    genre: "Sci-Fi · Thriller · 2010",
+    description: "A skilled thief enters people's dreams to steal secrets and faces one final challenge."
+  },
+
+  "The Dark Knight": {
+    genre: "Action · Crime · 2008",
+    description: "Batman faces a dangerous criminal who challenges Gotham City's sense of order."
+  },
+
+  "Avatar": {
+    genre: "Sci-Fi · Fantasy · 2009",
+    description: "A human becomes part of an extraordinary world on the distant moon Pandora."
+  },
+
+  "Joker": {
+    genre: "Drama · Thriller · 2019",
+    description: "A struggling comedian's life takes a dark turn in Gotham City."
+  },
+
+  "The Matrix": {
+    genre: "Sci-Fi · Action · 1999",
+    description: "A computer programmer discovers that the world around him is not what it seems."
+  }
+};
+
+
+/* OPEN AND CLOSE MOVIE WINDOW */
+
+const modal = document.getElementById("movieModal");
+
+function openMovie(card) {
+  const title = card.dataset.title;
+  const movie = movieDetails[title];
+
+  if (!movie) return;
+
+  document.getElementById("modalTitle").textContent = title;
+  document.getElementById("modalGenre").textContent = movie.genre;
+  document.getElementById("modalDescription").textContent = movie.description;
+
+  modal.style.display = "flex";
+}
+
+function closeMovie() {
+  modal.style.display = "none";
+}
+
+movieCards.forEach(card => {
+  card.addEventListener("click", () => openMovie(card));
+
+  card.addEventListener("keydown", event => {
+    if (event.key === "Enter" || event.key === " ") {
+      event.preventDefault();
+      openMovie(card);
+    }
+  });
+});
+
+document.getElementById("closeModal")
+  .addEventListener("click", closeMovie);
+
+modal.addEventListener("click", event => {
+  if (event.target === modal) {
+    closeMovie();
+  }
+});
+
+document.addEventListener("keydown", event => {
+  if (event.key === "Escape") {
+    closeMovie();
+  }
+});
+
 </script>
 
 </body>
-</html>
+  </html>
+  
